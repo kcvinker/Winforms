@@ -85,7 +85,7 @@ TreeView:: struct
     selectedNode: ^TreeNode,
     nodes: [dynamic]^TreeNode,
     imageList: HIMAGELIST,
-    lineColor: uint,
+    lineColor: u32,
 
     _lastItemHwnd: HTREEITEM,
     _itemCount: int,
@@ -119,8 +119,8 @@ TreeNode:: struct
     text: string,
     nodes: [dynamic]^TreeNode,
     checked: bool,
-    foreColor: uint,
-    backColor: uint,
+    foreColor: u32,
+    backColor: u32,
     _dispose: NodeDisposeHandler,
     _isCreated: bool,
     _treeHwnd: HWND,
@@ -215,7 +215,7 @@ treeview_set_node_color:: proc(tv: ^TreeView, node: ^TreeNode)
     if tv._isCreated do InvalidateRect(tv.handle, nil, true)
 }
 
-treeview_set_line_color:: proc(tv: ^TreeView, clr: uint)
+treeview_set_line_color:: proc(tv: ^TreeView, clr: u32)
 {
     if tv._isCreated {
         tv.lineColor = clr
@@ -307,7 +307,7 @@ treenode_begin_edit :: proc(this: ^TreeNode)
 }
 
 @private treenode_ctor:: proc(txt: string, img: int = -1, simg: int = -1,
-                                 fclr: uint = def_fore_clr, bk_clr: uint = def_back_clr) -> ^TreeNode
+                                 fclr: u32 = def_fore_clr, bk_clr: u32 = def_back_clr) -> ^TreeNode
 {
     tn:= new(TreeNode)
     tn.imageIndex = img
@@ -327,13 +327,13 @@ treenode_begin_edit :: proc(this: ^TreeNode)
     return treenode_ctor(txt, img_indx, sel_img_indx)
 }
 
-@private node_ctor3:: proc(txt: string, txt_clr: uint, back_clr: uint = def_back_clr) -> ^TreeNode
+@private node_ctor3:: proc(txt: string, txt_clr: u32, back_clr: u32 = def_back_clr) -> ^TreeNode
 {
     return treenode_ctor(txt, -1, -1, txt_clr, back_clr)
 }
 
 @private node_ctor4:: proc(txt: string, img_indx: int, sel_img_indx: int,
-                            txt_clr: uint, back_clr: uint = def_back_clr) -> ^TreeNode
+                            txt_clr: u32, back_clr: u32 = def_back_clr) -> ^TreeNode
 {
     return treenode_ctor(txt, img_indx, sel_img_indx, txt_clr, back_clr)
 }
@@ -605,7 +605,7 @@ treenode_begin_edit :: proc(this: ^TreeNode)
     free(n)
 }
 
-@private treeview_set_back_color:: proc(tv: ^Control, clr: uint)
+@private treeview_set_back_color:: proc(tv: ^Control, clr: u32)
 {
     tv.backColor = clr
     cref:= get_color_ref(clr)

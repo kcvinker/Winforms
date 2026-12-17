@@ -41,7 +41,7 @@ GB_TXT_CHANGE_FLAG  :: GB_MEASURE_TXT | GB_FETCH_BORDER | GB_DRAW_BORDER | GB_DR
 GroupBox :: struct
 {
     using control : Control,
-    lineColor: uint,
+    lineColor: u32,
     style: GroupBoxStyle,
     _bkBrush : HBRUSH,
     _hbmp: HBITMAP,
@@ -141,7 +141,7 @@ gbx_add_controls :: proc(this: ^GroupBox, items: ..^Control) {
     }
 }
 
-gbx_set_backcolor :: proc(this: ^GroupBox, clr: uint)
+gbx_set_backcolor :: proc(this: ^GroupBox, clr: u32)
 {
     this.backColor = clr
     if this._bkBrush != nil do delete_gdi_object(this._bkBrush)
@@ -156,7 +156,7 @@ gbx_set_forecolor :: proc(this: ^GroupBox)
     gb_set_draw_flags(this, GB_DRAW_TEXT)
 }
 
-gbx_set_linecolor :: proc (this: ^GroupBox, clr: uint)
+gbx_set_linecolor :: proc (this: ^GroupBox, clr: u32)
 {    
     this.lineColor = clr
     if this._pen != nil do delete_gdi_object(this._pen)

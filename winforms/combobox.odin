@@ -164,7 +164,7 @@ combo_set_selected_item:: proc(cmb: ^ComboBox, item: $T)
 }
 
 // Get the selected item
-combo_get_selected_item:: proc(cmb: ^ComboBox) -> any
+combo_get_selected_item:: proc(cmb: ^ComboBox) -> string
 {
     indx:= int(SendMessage(cmb.handle, CB_GETCURSEL, 0, 0))
     if indx > -1 {

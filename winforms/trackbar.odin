@@ -74,7 +74,7 @@ TrackBar:: struct
     ticPos: TicPosition,
     noTick: bool,
     channelColor,
-    ticColor: uint,
+    ticColor: u32,
     ticWidth: int,
     minRange, maxRange: int,
     frequency: i32,
@@ -417,7 +417,7 @@ TicData:: struct
     SendMessage(tk.handle, TBM_SETLINESIZE, 0, LPARAM(tk.lineSize))
 }
 
-@private trackbar_backcolor_setter:: proc(this: ^TrackBar, clr: uint)
+@private trackbar_backcolor_setter:: proc(this: ^TrackBar, clr: u32)
 {
     this.backColor = clr
     if (this._drawFlag & 2) != 2 do this._drawFlag += 2

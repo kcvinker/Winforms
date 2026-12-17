@@ -10,10 +10,10 @@ import api "core:sys/windows"
 
 
 global_context      := runtime.default_context() // Context
-def_window_color    : uint  : 0xF5F5F5
-def_fore_color      : uint  : 0x000000
-pure_white          : uint  : 0xFFFFFF
-pure_black          : uint  : 0x000000
+def_window_color    : u32  : 0xF5F5F5
+def_fore_color      : u32  : 0x000000
+pure_white          : u32  : 0xFFFFFF
+pure_black          : u32  : 0x000000
 def_font_name       :: "Tahoma"
 def_font_size       :: 12
 def_bgc : Color
@@ -31,8 +31,8 @@ Application :: struct
     screenWidth, screenHeight : i32,
     sysDPI: u32,
     formCount : int,
-    clrWhite : uint,
-    clrBlack : uint,
+    clrWhite : u32,
+    clrBlack : u32,
     fontHeight : LONG,
     mainLoopStarted : bool,
     nidUsed : bool,

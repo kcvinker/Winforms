@@ -26,9 +26,12 @@ import  ui "winforms"
 cntme : int = 1
 cntml : int = 1
 
+
+
 MakeWindow :: proc()
 {
     using ui
+
     frm = new_form( txt = "Odin is fun")
     frm.width = 1100
     frm.height = 600
@@ -75,15 +78,16 @@ MakeWindow :: proc()
     // b1.onClick = open_file_proc
     
   
-    b2 := new_button(frm, "Flat Color", cright(b1) + 20, 10, 120, 35 )
+    b2 := new_button(frm, "Flat Color", 135, 10, 120, 35 )
     set_property(b2, CommonProps.Back_Color, 0x94d2bd)
     // b2.onClick = b2_click_proc
 
-    b3 := new_button(frm, "Gradient", cright(b2) + 20, 10, 110, 35 )
+    b3 := new_button(frm, "Gradient", 265, 10, 110, 35 )
     button_set_gradient_colors(b3, 0xfb8500, 0xffbe0b)
 
+
     
-    cmb := new_combobox(frm, cright(b3) + 20, 10, .Tb_Combo)
+    cmb := new_combobox(frm, 450, 10, .Tb_Combo)
     // cmb = new_combobox(frm, 530, 390)
     combo_add_items(cmb, "Windows", "MacOS", "Linux", "ReactOS")
     set_property(cmb, ComboProps.Selected_Index, 0)
@@ -138,7 +142,7 @@ MakeWindow :: proc()
     set_property(cb2, CheckBoxProps.Checked, true)
 
 
-    lv := new_listview(frm, cright(lbx) + 10, cbottom(b3) + 10, 340, 150, "Windows", "MacOS", "Linux", 100, 120, 100)
+    lv := new_listview(frm, cright(lbx) + 10, 50, 340, 150, "Windows", "MacOS", "Linux", 100, 120, 100)
     listview_add_row(lv, "XP", "Mountain Lion", "RedHat")
     listview_add_row(lv, "Vista", "Mavericks", "Mint")
     listview_add_row(lv, "Win7", "Mavericks", "Ubuntu")

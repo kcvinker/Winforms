@@ -4,77 +4,79 @@ import "core:fmt"
 
 Color :: struct 
 {
-   red: uint,
-   green: uint,
-   blue : uint,
-   value: uint,
+   red: u8,
+   green: u8,
+   blue : u8,
+   value: u32,
    ref: COLORREF,
 }
 
-clip :: proc(value: uint) -> uint { return clamp(value, 0, 255) }
+clip :: proc(value: u8) -> u8 { return clamp(value, 0, 255) }
 
-@private color_from_uint :: proc(clr : uint) -> Color 
+@private color_from_uint :: proc(clr : u32) -> Color 
 {
    return _get_color(clr)
 }
 
-@private color_from_rgb :: proc(r, g, b: uint) -> Color 
+@private color_from_rgb :: proc(r, g, b: u8) -> Color 
 {
    rc : Color
    rc.red = r
    rc.green = g
    rc.blue = b
-   rc.value = (rc.red << 16) | (rc.green << 8) | rc.blue
-   rc.ref = COLORREF((rc.blue << 16) | (rc.green << 8) | rc.red)
+   rc.value = (u32(rc.red) << 16) | (u32(rc.green) << 8) | u32(rc.blue)
+   rc.ref = COLORREF((u32(rc.blue) << 16) | (u32(rc.green) << 8) | u32(rc.red))
    return rc
 }
 
 new_color :: proc{color_from_uint,color_from_rgb}
 
-_get_color :: proc(clr : uint) -> Color 
+_get_color :: proc(clr : u32) -> Color 
 {
-   rc : Color
-   rc.red = clr >> 16
-   rc.green = (clr & 0x00ff00) >> 8
-   rc.blue = clr & 0x0000ff
+   rc: Color
+   rc.red   = u8((clr >> 16) & 0xFF)
+   rc.green = u8((clr >> 8)  & 0xFF)
+   rc.blue  = u8(clr & 0xFF)
    rc.value = clr
-   rc.ref = COLORREF((rc.blue << 16) | (rc.green << 8) | rc.red)
+   rc.ref = COLORREF((u32(rc.blue) << 16) | (u32(rc.green) << 8) | u32(rc.red))
    return rc
 }
 
-@private get_color_ref1 :: proc(clr : uint) -> COLORREF 
+@private get_color_ref1 :: proc(clr : u32) -> COLORREF 
 {
 	rc := _get_color(clr)
-	rst := (rc.blue << 16) | (rc.green << 8) | rc.red
+	rst := (u32(rc.blue) << 16) | (u32(rc.green) << 8) | u32(rc.red)
 	return cast(COLORREF) rst
 }
 
-@private get_color_ref2 :: proc(r, g, b : uint) -> COLORREF 
+@private get_color_ref2 :: proc(r, g, b : u8) -> COLORREF 
 {
-	return COLORREF((b << 16) | (g << 8) | r)
+	return COLORREF((u32(b) << 16) | (u32(g) << 8) | u32(r))
 	//return cast(COLORREF) rst
 }
 
 @private get_color_ref3 :: proc(rc : Color) -> COLORREF 
 {
-	return COLORREF((rc.blue << 16) | (rc.green << 8) | rc.red)
+	return COLORREF((u32(rc.blue) << 16) | (u32(rc.green) << 8) | u32(rc.red))
 	//return cast(COLORREF) rst
 }
 
 get_color_ref :: proc{get_color_ref1, get_color_ref2, get_color_ref3}
-get_solid_brush :: proc(clr : uint) -> HBRUSH { return CreateSolidBrush(get_color_ref(clr))}
+get_solid_brush :: proc{get_solid_brush1, get_solid_brush2}
+get_solid_brush1 :: proc(clr : u32) -> HBRUSH { return CreateSolidBrush(get_color_ref(clr))}
+get_solid_brush2 :: proc(this: Color) -> HBRUSH { return CreateSolidBrush(this.ref)}
 //---------------------------------------------------------
 
-change_color_uint :: proc(clr : uint, adj : f64) -> Color 
+change_color_uint :: proc(clr : u32, adj : f64) -> Color 
 {
    rc := new_color(clr)
-   rc.red = clip(cast(uint) (f64(rc.red) * adj))
-   rc.green = clip(cast(uint) (f64( rc.green) * adj))
-   rc.blue = clip(cast(uint) (f64( rc.blue) * adj))
+   rc.red = clip(cast(u8) (f64(rc.red) * adj))
+   rc.green = clip(cast(u8) (f64( rc.green) * adj))
+   rc.blue = clip(cast(u8) (f64( rc.blue) * adj))
    return rc
 }
 
-change_color :: proc(clr : uint,adj : f64) -> COLORREF 
+change_color :: proc(clr : u32,adj : f64) -> COLORREF 
 {
    rc := change_color_uint(clr, adj)
    crf := get_color_ref(rc)
@@ -84,26 +86,26 @@ change_color :: proc(clr : uint,adj : f64) -> COLORREF
 change_color_rgb :: proc(rc : Color, adj : f64) -> Color 
 {
    nrc : Color
-   nrc.red = clip(cast(uint) (f64(rc.red) * adj))
-   nrc.green = clip(cast(uint) (f64( rc.green) * adj))
-   nrc.blue = clip(cast(uint) (f64( rc.blue) * adj))
+   nrc.red = clip(cast(u8) (f64(rc.red) * adj))
+   nrc.green = clip(cast(u8) (f64( rc.green) * adj))
+   nrc.blue = clip(cast(u8) (f64( rc.blue) * adj))
    return nrc
 }
 
-change_color_to_ref1 :: proc(c : uint, adj : f64) -> COLORREF 
+change_color_to_ref1 :: proc(c : u32, adj : f64) -> COLORREF 
 {
    rc : Color = new_color(c)
-   r : uint = clip(cast(uint) (f64(rc.red) * adj))
-   g : uint = clip(cast(uint) (f64( rc.green) * adj))
-   b : uint = clip(cast(uint) (f64( rc.blue) * adj))
+   r : u8 = clip(cast(u8) (f64(rc.red) * adj))
+   g : u8 = clip(cast(u8) (f64( rc.green) * adj))
+   b : u8 = clip(cast(u8) (f64( rc.blue) * adj))
    return COLORREF((b << 16) | (g << 8) | r)
 }
 
 change_color_to_ref2 :: proc(rc : Color, adj : f64) -> COLORREF 
 {
-   r : uint = clip(cast(uint) (f64(rc.red) * adj))
-   g : uint = clip(cast(uint) (f64( rc.green) * adj))
-   b : uint = clip(cast(uint) (f64( rc.blue) * adj))
+   r : u8 = clip(cast(u8) (f64(rc.red) * adj))
+   g : u8 = clip(cast(u8) (f64( rc.green) * adj))
+   b : u8 = clip(cast(u8) (f64( rc.blue) * adj))
    return COLORREF((b << 16) | (g << 8) | r)
 }
 
@@ -129,18 +131,18 @@ print_rgb:: proc(rc : Color)
    fmt.println("blue - ", rc.blue)
 }
 
-@private rgb_to_uint1 :: proc(rc : Color) -> uint 
+@private rgb_to_uint1 :: proc(rc : Color) -> u32 
 {
-   clr : uint = ((rc.red & 0xff) << 16) + ((rc.green & 0xff) << 8) + (rc.blue & 0xff)
+   clr : u32 = (u32(rc.red & 0xff) << 16) + (u32(rc.green & 0xff) << 8) + (u32(rc.blue & 0xff))
    return clr
 }
 
-@private rgb_to_uint2 :: proc(r, g, b : int) -> uint 
+@private rgb_to_uint2 :: proc(r, g, b : int) -> u32 
 {
-   ur := cast(uint) r
-   ug := cast(uint) g
-   ub := cast(uint) b
-   clr : uint = ((ur & 0xff) << 16) + ((ug & 0xff) << 8) + (ub & 0xff)
+   ur := cast(u32) r
+   ug := cast(u32) g
+   ub := cast(u32) b
+   clr : u32 = ((ur & 0xff) << 16) + ((ug & 0xff) << 8) + (ub & 0xff)
    return clr
 }
 
@@ -148,16 +150,48 @@ rgb_to_uint :: proc{rgb_to_uint1, rgb_to_uint2}
 
 print_color_uint :: proc(rc :Color)
 {
-   clr : uint = ((rc.red & 0xff) << 16) + ((rc.green & 0xff) << 8) + (rc.blue & 0xff)
+   clr : u32 = (u32(rc.red & 0xff) << 16) + (u32(rc.green & 0xff) << 8) + (u32(rc.blue & 0xff))
    fmt.printf("Rgb Value - %x\n",clr)
 }
 
-// print_rgb_2 :: proc(r, g, b : uint) {
+// print_rgb_2 :: proc(r, g, b : u32) {
 //    print("red = ", r)
 //    print("green = ", g)
 //    print("blue = ", b)
 //    print("---------------------------")
 // }
 
+color_change_shade_cref :: proc(this: Color, t_o_h: b32, h_i: f32) -> COLORREF
+{
+   r, g, b := color_changer_helper(this, t_o_h, h_i)
+   return COLORREF(u32(r) | (u32(g) << 8) | (u32(b) << 16))
+}
 
-// Later install Ouput colorizer & Bookmarks extensions
+color_change_shade_color :: proc(this: Color, t_o_h: b32, h_i: f32) -> Color
+{
+   r, g, b := color_changer_helper(this, t_o_h, h_i)
+   return color_from_rgb(u8(r), u8(g), u8(b))
+}
+
+color_changer_helper :: proc(c: Color, lighten: b32, adj: f32) -> (r, g, b: f32)
+{
+   r = f32(c.red)
+   g = f32(c.green)
+   b = f32(c.blue)
+
+   if lighten {
+      r = r + (255 - r) * adj
+      g = g + (255 - g) * adj
+      b = b + (255 - b) * adj
+   } else {
+      r = r * (1 - adj)
+      g = g * (1 - adj)
+      b = b * (1 - adj)
+   }
+   return r, g, b
+}
+
+lerp_u82 :: #force_inline proc(a, b: u8, t: f32) -> u8 
+{
+    return u8(f32(a) + (f32(b) - f32(a)) * t)
+}

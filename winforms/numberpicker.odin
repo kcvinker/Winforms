@@ -90,7 +90,7 @@ NumberPicker :: struct
 }
 
 // Create new NumberPicker
-new_numberpicker :: proc{np_ctor1, np_ctor2, np_ctor3}
+new_numberpicker :: proc{np_ctor1, np_ctor3}
 
 // Set the max & min ranges for this NumberPicker
 numberpicker_set_range :: proc(this : ^NumberPicker, max_val, min_val : int)
@@ -150,17 +150,17 @@ numberpicker_set_decimal_precision :: proc(this: ^NumberPicker, value: int)
     return this
 }
 
-@private np_ctor2 :: proc(parent : ^Control, x, y : i32, 
-                            deciPrec: int = 0, step: f32 = 1, btnLeft: bool = false) -> ^NumberPicker
-{
-    this := np_ctor(parent, x, y, 100, 25)
-    this.buttonOnLeft = btnLeft
-    set_decimal_precision(this, deciPrec)
-    alloc_value_array(this)
-    this.step = step
-    if this._ownerForm.createChilds do create_control(this)
-    return this
-}
+// @private np_ctor2 :: proc(parent : ^Control, x, y : i32, 
+//                             deciPrec: int = 0, step: f32 = 1, btnLeft: bool = false) -> ^NumberPicker
+// {
+//     this := np_ctor(parent, x, y, 100, 25)
+//     this.buttonOnLeft = btnLeft
+//     set_decimal_precision(this, deciPrec)
+//     alloc_value_array(this)
+//     this.step = step
+//     if this._ownerForm.createChilds do create_control(this)
+//     return this
+// }
 
 @private np_ctor3 :: proc(parent : ^Control, x, y, w, h : i32, 
                             deciPrec: int = 0, step: f32 = 1, btnLeft: bool = false) -> ^NumberPicker

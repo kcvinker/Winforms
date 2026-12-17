@@ -324,7 +324,8 @@ foreign gdi32 {
    @(link_name="SelectClipRgn") SelectClipRgn :: proc(hdc: HDC, hrgn: HRGN) -> i32---
    @(link_name="CombineRgn") CombineRgn :: proc(hrgnDst: HRGN, hrgnS1: HRGN, hrgnS2: HRGN, iMode: i32) -> i32---
    @(link_name="CreateRectRgnIndirect") CreateRectRgnIndirect :: proc(lprc: ^RECT) -> HRGN---
-
+   @(link_name="CreateRoundRectRgn") CreateRoundRectRgn :: proc(x1, y1, x2, y2, w, h: i32) -> HRGN---
+   // @(link_name="SelectClipRgn") SelectClipRgn :: proc(hdc: HDC, hrgn: HRGN) -> i32---
 
 
 } // Gdi32 library

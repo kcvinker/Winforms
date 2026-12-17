@@ -17,8 +17,8 @@
 			xpos		: int
 			ypos 		: int
 			font 		: Font
-			backColor 	: uint
-			foreColor 	: uint
+			backColor 	: u32
+			foreColor 	: u32
 			enabled 	: bool
 			visible 	: bool
 			contextMenu : ^ContextMenu [See contextmenu.odin]
@@ -96,8 +96,8 @@ Control :: struct
 	width, height : i32,
     xpos, ypos : i32,
     font : Font,
-	backColor : uint,
-	foreColor : uint,
+	backColor : u32,
+	foreColor : u32,
 	enabled : bool,
 	visible : bool,
 	contextMenu : ^ContextMenu,
@@ -502,7 +502,7 @@ control_get_text_wstr :: proc(ctl : Control, alloc := context.allocator) -> []u1
 	return wsBuffer[:tlen]
 }
 
-@private set_back_color1 :: proc(ctl : ^Control, clr : uint)
+@private set_back_color1 :: proc(ctl : ^Control, clr : u32)
 {
 	// print("not implemented")
 	#partial switch ctl.kind {
@@ -543,7 +543,7 @@ control_get_text_wstr :: proc(ctl : Control, alloc := context.allocator) -> []u1
 
 //-------------------------------------------------------------
 
-@private set_fore_color1 :: proc(ctl : ^Control, clr : uint)
+@private set_fore_color1 :: proc(ctl : ^Control, clr : u32)
 {
 	#partial switch ctl.kind
 	{
@@ -796,9 +796,9 @@ ctrl_killfocus_handler :: proc(ctl: ^Control)
 @private control_property_setter :: proc(this: ^Control, prop: CommonProps, value: $T)
 {
 	switch prop {
-		case .Back_Color: set_back_color1(this, uint(value))
+		case .Back_Color: set_back_color1(this, u32(value))
 		case .Font: ctrl_set_font(this, value)
-		case .Fore_Color: set_fore_color1(this, uint(value))
+		case .Fore_Color: set_fore_color1(this, u32(value))
 		case .Enabled: control_enable(this, bool(value))
 		case .Height: control_set_size(this, this.width, i32(value))
 		case .Text: control_set_text(this, tostring(value))

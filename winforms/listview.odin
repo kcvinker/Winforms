@@ -94,7 +94,7 @@ ListView:: struct
 	editLabel: bool,
 	noHeader: bool,
 	checked: b32,
-	headerBackColor, headerForeColor: uint,
+	headerBackColor, headerForeColor: u32,
 	headerHeight: int,
 	selectedItemIndex: int,
 	selectedSubItemIndex: int,
@@ -660,7 +660,7 @@ listview_get_row:: proc (lv: ^ListView) -> []string
 *-----------------------------------------------------------------------------------------------------------*/
 
 
-@private lv_item_constructor:: proc(txt: string, bgc: uint, fgc: uint, img: int = -1) -> ^ListViewItem
+@private lv_item_constructor:: proc(txt: string, bgc: u32, fgc: u32, img: int = -1) -> ^ListViewItem
 {
 	lvi:= new(ListViewItem)
 	lvi.backColor = new_color(bgc)
@@ -678,7 +678,7 @@ listview_get_row:: proc (lv: ^ListView) -> []string
 	return lvi
 }
 
-@private listview_item_constructor2:: proc(txt: string, bk_clr, fr_clr: uint) -> ^ListViewItem
+@private listview_item_constructor2:: proc(txt: string, bk_clr, fr_clr: u32) -> ^ListViewItem
 {
 	lvi:= lv_item_constructor(txt, bk_clr, fr_clr)
 	return lvi

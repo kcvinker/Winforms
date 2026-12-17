@@ -1,6 +1,10 @@
 
 Winforms changelog
 
+v1.1.212 (17-Dec-2026)
+    Fixed bugs in Button back color.
+    Updated to support Odin version dev-2026-12-nightly:709b1cf
+
 v1.1.211 (16-Aug-2026)
     Added BeginEdit function for TreeNode.
     Improved some TreeView events.

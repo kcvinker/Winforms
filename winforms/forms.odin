@@ -141,7 +141,7 @@ print_points :: proc(frm: ^Form)
 }
 
 // Set the colors to draw a gradient background in form.
-form_set_gradient :: proc(this: ^Form, clr1, clr2 : uint,top_bottom := true)
+form_set_gradient :: proc(this: ^Form, clr1, clr2 : u32,top_bottom := true)
 {
     this._gdraw.c1 = new_color(clr1)
     this._gdraw.c2 = new_color(clr2)

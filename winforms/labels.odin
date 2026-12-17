@@ -135,7 +135,7 @@ new_label:: proc{new_label1, new_label2, new_label3}
     }
 }
 
-@private set_lbl_bk_clr:: proc(lb:^Label, clr: uint) 
+@private set_lbl_bk_clr:: proc(lb:^Label, clr: u32) 
 {
     lb.backColor = clr
     if lb._isCreated {

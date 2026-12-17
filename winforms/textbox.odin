@@ -41,7 +41,7 @@ TextBox:: struct
     hideSelection: bool,
     readOnly: bool,
     cueBanner: string,
-    focusRectColor: uint,
+    focusRectColor: u32,
 
     onTextChanged: EventHandler,
     _bkBrush: HBRUSH,
@@ -160,7 +160,7 @@ textbox_clear_all:: proc(tb: ^TextBox)
     this._bkBrush = get_solid_brush(this.backColor)
 }
 
-@private set_tb_bk_clr:: proc(this: ^TextBox, clr: uint)
+@private set_tb_bk_clr:: proc(this: ^TextBox, clr: u32)
 {
     this.backColor = clr
     if this._isCreated do InvalidateRect(this.handle, nil, false)

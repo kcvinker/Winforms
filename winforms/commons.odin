@@ -86,7 +86,7 @@ check_redraw :: #force_inline proc(ctl: ^Control, draw: b32 = false)
 	if ctl._isCreated do InvalidateRect(ctl.handle, nil, BOOL(draw))
 }
 
-create_hbrush :: proc(clr : uint) -> HBRUSH
+create_hbrush :: proc(clr : u32) -> HBRUSH
 {
 	cref := get_color_ref(clr)
 	return CreateSolidBrush(cref)
@@ -216,8 +216,8 @@ tostring :: proc(value: $T) -> string
 
 // There a lot of time we need to convert a handle like HBrush to HGDIOBJ.
 // This proc will help for it.
-toHGDI :: proc(value : $T ) -> HGDIOBJ {return cast(HGDIOBJ) value}
-toLRES :: proc(value : $T) -> LRESULT
+toHGDI :: #force_inline proc(value : $T ) -> HGDIOBJ {return cast(HGDIOBJ) value}
+toLRES :: #force_inline proc(value : $T) -> LRESULT
 {
 	up := cast(UINT_PTR) value
 	return cast(LRESULT) up
@@ -339,11 +339,11 @@ array_search :: proc{	dynamic_array_search, static_array_search,}
 	i : i32
 	for i = 0; i < loop_end; i += 1 {
 		t_rct : RECT
-		r, g, b : uint
+		r, g, b : u8
 
-		r = c1.red + uint((i * i32(c2.red - c1.red) / loop_end))
-        g = c1.green + uint((i * i32(c2.green - c1.green) / loop_end))
-        b = c1.blue + uint((i * i32(c2.blue - c1.blue) / loop_end))
+		r = c1.red + u8((i * i32(c2.red - c1.red) / loop_end))
+        g = c1.green + u8((i * i32(c2.green - c1.green) / loop_end))
+        b = c1.blue + u8((i * i32(c2.blue - c1.blue) / loop_end))
 		t_brush : HBRUSH = CreateSolidBrush(get_color_ref(r, g, b))
 		defer DeleteObject(HGDIOBJ(t_brush))
 		t_rct.left = 0 if t2b else i

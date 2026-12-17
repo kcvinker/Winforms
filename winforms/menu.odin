@@ -220,7 +220,7 @@ menubar_draw_menu_items :: proc(this: ^MenuBar, dis: LPDRAWITEMSTRUCT)
 }
 
 @private 
-menubar_additem1 :: proc(this: ^MenuBar, menuTxt: string, txtColor: uint = 0x000000) -> ^MenuItem
+menubar_additem1 :: proc(this: ^MenuBar, menuTxt: string, txtColor: u32 = 0x000000) -> ^MenuItem
 {
     mi := new_menuitem(menuTxt, MenuType.Base_Menu, this.handle, this._menuCount )
     mi._formHwnd = this._pForm.handle
@@ -235,7 +235,7 @@ menubar_additem1 :: proc(this: ^MenuBar, menuTxt: string, txtColor: uint = 0x000
 
 @private 
 menubar_additem2 :: proc(this: ^MenuBar, menuTxt: string, 
-                                    parent: ^MenuItem, txtColor: uint = 0x000000) -> ^MenuItem
+                                    parent: ^MenuItem, txtColor: u32 = 0x000000) -> ^MenuItem
 {
     mi := new_menuitem(menuTxt, MenuType.Menu_Item, parent.handle, parent._menuCount )
     mi._formHwnd = parent._formHwnd
