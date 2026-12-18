@@ -58,7 +58,8 @@ import api "core:sys/windows"
     0xEEEEE4
 */
 
-
+ICON_SMALL :: 0
+ICON_BIG :: 1
 
 Form :: struct
 {
@@ -157,6 +158,9 @@ start_mainloop :: proc(this: ^Form)
     create_form_handle(this)
     if this.onHandleCreated != nil do this.onHandleCreated(this, &gea)
     create_child_handles(this)
+    //    Class icon alone is cached per class name, taskbar may keep old one.
+    api.SendMessageW(this.handle, api.WM_SETICON, ICON_BIG,   api.LPARAM(uintptr(app.classIcon)))
+    api.SendMessageW(this.handle, api.WM_SETICON, ICON_SMALL, api.LPARAM(uintptr(app.classIcon)))
     
     ShowWindow(app.mainHandle, cast(i32) app.startState )
     UpdateWindow(this.handle)

@@ -254,6 +254,7 @@ main :: proc()
     // BOOL1:: distinct i32
     // v1 : BOOL1 = 1
     // ptf("v1: %32b", v1)
+    ui.set_exe_icon("winforms-icon.ico")
     track: mem.Tracking_Allocator
     // temp_track: mem.Tracking_Allocator
 

@@ -186,16 +186,34 @@ main :: proc()
 
 ## How to use --
 1. Download or clone repo.
-2. Copy the folder **winforms** and paste it in project folder.
-3. Import **winforms** in your main file. Done !!! 👍
+2. Find **make_winforms.bat** and run it. It will generate the **winforms.exe** build tool for your projects.
+3. Your code must import the library as `import ui "wf:winforms"`. The builder sets the `wf:` collection.
+4. You can run/build your code with **winforms.exe**.
+    Options:
+        - `winforms app.odin -run` - debug build and run, console visible
+        - `winforms app.odin -build` - release build, no console
+        - `winforms app.odin -build -of=MyApp.exe` - custom output name
+        - `winforms app.odin -run -df="-extra-odin-flags"` - pass extra flags to Odin
 
-## Note
-To enable visual styles for your application, you need to use a manifest file.
-Here you can see a **app.exe.manifest** file in this repo. You can copy paste it in your project folder. Then rename it. The name must be your exe file's name. Here in my case, my exe file is **app.exe**. So my manifest file's name is **app.exe.manifest**. However, you can use a reource file and put an entry for this manifest file in it. Then you can compile the app with the manifest data embedded into your exe.
+### Resource embedding
+    - Icons and images used in code are embedded into the exe automatically. Write the file path as usual, e.g. `new_picturebox(..., "gbil.jpg")`, `new_tray_icon(..., "winforms-icon.ico")`, and make sure the files appropriate paths. No `.rc` or `.res` files to write or edit.
+    - `set_exe_icon("winforms-icon.ico")` sets both the exe icon in Explorer and the taskbar / Alt+Tab icon.
+    - A manifest is embedded automatically, so apps get the native Windows theme with no extra files.
+    - Single exe output, no resource files needed at runtime.
+    
+### Copy mode and shared mode
+    - **Copy mode:** `winforms/` folder next to your `app.odin`. Builder detects it and uses that copy.
+    - **Shared mode:** no `winforms/` folder in the project. Builder uses the library next to `winforms.exe`. Requires the `winforms.exe` folder in PATH, which `make_winforms.bat` can add for you.
+    - Mode is detected automatically from the folder layout. No flag or setting needed.
+    - Generated files (`app.rc`, `app.manifest`, `resource_ids.odin` in shared mode) are maintained by the builder. Do not edit them.
+    
+### Notes
+    - `winforms.exe` is not shipped in the repo. Run `make_winforms.bat` once after downloading to build it.
+    - If a resource file is missing next to your source file, the build stops with the full path of the missing file.
 
 You can set the event handlers like `btn.onClick = my_button_click_proc`, but you can't assign a function pointer for mouse `enter/hover/leave` events. These three events needs special treatement, so you should use any of these functions.
 ```odin
 ui.ctrl_set_mouse_enter_handler(cmb, on_cmb_mouse_enter)
-ui.ctrl_set_mouse_leave_handler(cmb, on_cb_mouse_leave)
+ui.ctrl_set_mouse_leave_handler(cmb, on_cmb_mouse_leave)
 ui.ctrl_set_mouse_hover_handler(cmb, on_cmb_mouse_hover)
 ```

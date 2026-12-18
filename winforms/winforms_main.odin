@@ -46,6 +46,7 @@ Application :: struct
     font: Font,
     primaryFont : LOGFONT,
     gdip_token : ULONG_PTR,
+    classIcon : HICON,
     gdip_inited : bool,
     
 }
@@ -111,6 +112,11 @@ initMsgForm :: proc() // Called when first msg-only window starting
     }
 }
 
+set_exe_icon :: proc(path: string) {
+    // Marker for builder scan only. Icon is embedded as ID 1,
+    // form loads it in load_exe_icon. Nothing to do at runtime.
+}
+
 @private register_class :: proc()
 {
     win_class : WNDCLASSEXW
@@ -120,7 +126,9 @@ initMsgForm :: proc() // Called when first msg-only window starting
     win_class.cbClsExtra = 0
     win_class.cbWndExtra = 0
     win_class.hInstance = app.hInstance
-    win_class.hIcon = LoadIcon(nil, IDI_APPLICATION)
+    win_class.hIcon = load_exe_icon(app.hInstance)
+    app.classIcon = win_class.hIcon
+    win_class.hIconSm = win_class.hIcon
     win_class.hCursor = LoadCursor(nil, IDC_ARROW)
     win_class.hbrBackground = CreateSolidBrush(get_color_ref(def_window_color)) 
     win_class.lpszMenuName = nil
@@ -128,6 +136,7 @@ initMsgForm :: proc() // Called when first msg-only window starting
     res := RegisterClassEx(&win_class)
     if res > 0 do app.isFormReg = true    
 }
+
 
 @private
 app_finalize :: proc() // Will be executed right after main loop exit

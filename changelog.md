@@ -1,6 +1,17 @@
 
 Winforms changelog
 
+v1.2.212 (18-Dec-2026)
+    Added:
+        - `builder/winforms_builder.odin` - new build tool source for WinForms projects
+        - `make_winforms.bat` - compiles the builder into `winforms.exe`, and optionally adds its folder to PATH
+        
+    Changed:
+        **WinForms projects are now built with `winforms.exe`**, not directly with `odin build`: (Look for README.md)
+        App code must import the library as `import ui "wf:winforms"`. The builder sets the `wf:` collection, so the same code works in both modes below.
+        Icons and images used in code are embedded into the exe automatically. Write the file path as usual.
+        
+
 v1.1.212 (17-Dec-2026)
     Fixed bugs in Button back color.
     Updated to support Odin version dev-2026-12-nightly:709b1cf
