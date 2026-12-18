@@ -189,11 +189,12 @@ main :: proc()
 2. Find **make_winforms.bat** and run it. It will generate the **winforms.exe** build tool for your projects.
 3. Your code must import the library as `import ui "wf:winforms"`. The builder sets the `wf:` collection.
 4. You can run/build your code with **winforms.exe**.
-    Options:
-        - `winforms app.odin -run` - debug build and run, console visible
-        - `winforms app.odin -build` - release build, no console
-        - `winforms app.odin -build -of=MyApp.exe` - custom output name
-        - `winforms app.odin -run -df="-extra-odin-flags"` - pass extra flags to Odin
+
+### Build Tool Options
+    - `winforms app.odin -run` - debug build and run, console visible
+    - `winforms app.odin -build` - release build, no console
+    - `winforms app.odin -build -of=MyApp.exe` - custom output name
+    - `winforms app.odin -run -df="-extra-odin-flags"` - pass extra flags to Odin
 
 ### Resource embedding
     - Icons and images used in code are embedded into the exe automatically. Write the file path as usual, e.g. `new_picturebox(..., "gbil.jpg")`, `new_tray_icon(..., "winforms-icon.ico")`, and make sure the files appropriate paths. No `.rc` or `.res` files to write or edit.
