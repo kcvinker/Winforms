@@ -1,6 +1,10 @@
 
 Winforms changelog
 
+v1.2.213 (22-Dec-2026)
+    Fixed:
+        Minor bug in `builder/winforms_builder.odin`
+
 v1.2.212 (18-Dec-2026)
     Added:
         - `builder/winforms_builder.odin` - new build tool source for WinForms projects

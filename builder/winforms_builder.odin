@@ -185,6 +185,28 @@ main :: proc() {
 	}
 	if !do_run && !do_build { do_run = true }
 
+	// Allow extensionless source: winforms app -build
+	if !strings.has_suffix(strings.to_lower(main_file), ".odin") {
+		exact_exists := os.exists(main_file)
+		dotted := strings.concatenate({main_file, ".odin"})
+		dotted_exists := os.exists(dotted)
+		if exact_exists && dotted_exists {
+			fmt.printfln("ERROR: ambiguous source: both %s and %s exist", main_file, dotted)
+			fmt.println("       Give the full file name to choose one.")
+			os.exit(1)
+		}
+		if !exact_exists && dotted_exists {
+			main_file = dotted
+		} else if !exact_exists && !dotted_exists {
+			fmt.printfln("ERROR: source file not found: %s (also tried %s)", main_file, dotted)
+			os.exit(1)
+		}
+	} else if !os.exists(main_file) {
+		fmt.printfln("ERROR: source file not found: %s", main_file)
+		os.exit(1)
+	}
+	fmt.printfln("Source: %s", main_file)
+
 	app_name := os.stem(main_file)
 	if out_exe == "" { out_exe = strings.concatenate({app_name, ".exe"}) }
 	abs_main, _ := os.get_absolute_path(main_file, context.allocator)
