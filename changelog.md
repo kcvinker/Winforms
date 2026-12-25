@@ -1,6 +1,9 @@
 
 Winforms changelog
 
+v1.2.214 (25-Dec-2026)
+    Added initialFolder for FolderBrowserDialog.
+
 v1.2.213 (22-Dec-2026)
     Fixed:
         Minor bug in `builder/winforms_builder.odin`

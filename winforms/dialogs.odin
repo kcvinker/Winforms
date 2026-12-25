@@ -3,6 +3,7 @@
 package winforms
 import "core:fmt"
 import "base:runtime"
+import "core:os"
 // import "core:strings"
 import "core:mem"
 
@@ -24,6 +25,9 @@ import "core:mem"
     bfalse2 := cast(BOOL)bf2
     dnc :: "\x00\x00"
     nc :: '\x00'
+    // WM_USER :: 0x0400
+    BFFM_INITIALIZED :: 1
+    // BFFM_SETSELECTIONW :: WM_USER + 103  // 0x0467
 //
 
 // Type Decl
@@ -155,6 +159,8 @@ folder_browser_dialog :: proc(titleStr: string = "Save As",
     arena_size : int = (init_size * 2)
     when T == FolderBrowserDialog {
         if len(this.title) > 0 do arena_size += (len(this.title) + 1) * 2
+        if len(this.initDir) > 0 do arena_size += (len(this.initDir) + 1) * 2
+        // ptf("Arena size for folder browser dialog: %d\n", arena_size)
     } else {
         if this.filter.len > 0 do arena_size += (this.filter.len + 1) * 2
         if len(this.initDir) > 0 do arena_size += (len(this.initDir) + 1) * 2
@@ -267,6 +273,14 @@ folder_browser_dialog :: proc(titleStr: string = "Save As",
     bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE
     if this.newFolBtn do bi.ulFlags = bi.ulFlags | BIF_NONEWFOLDERBUTTON
     if this.showFiles do bi.ulFlags = bi.ulFlags | BIF_BROWSEINCLUDEFILES
+    idLen := len(this.initDir)
+    if idLen > 0 && os.is_dir(this.initDir) {
+        bi.lpfn = browse_callback
+        initFolBuffer := make([^]WCHAR, idLen + 1, arena_alloc)
+        widestring_fill_buffer(initFolBuffer[:idLen + 1], this.initDir)
+        bi.lParam = to_lparam(initFolBuffer)
+    }
+
     pidl : LPITEMIDLIST = SHBrowseForFolder(&bi)
     if pidl != nil {
         res := cast(int)SHGetPathFromIDList(pidl, &buffer[0])
@@ -298,6 +312,17 @@ dialog_set_filters :: proc(this: ^DialogBase, filterStr: string)
 {
     if this.filter != nil do dstring_destroy(this.filter)
     make_filter_string(this, filterStr)    
+}
+
+@private browse_callback :: proc "stdcall" (hwnd: HWND, msg: uint, 
+                                            lParam: LPARAM, lpData: LPARAM) -> i32
+{
+    context = global_context
+    if msg == BFFM_INITIALIZED && lpData != 0 {
+        initDir : [^]WCHAR = cast([^]WCHAR)cast(uintptr)lpData
+        SendMessage(hwnd, BFFM_SETSELECTIONW, 1, to_lparam(initDir))
+    }
+    return 0
 }
 
 

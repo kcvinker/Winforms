@@ -75,7 +75,7 @@ MakeWindow :: proc()
  
 
     b1 := new_button(frm, "Normal", 10, 10, 110, 35 )
-    // b1.onClick = open_file_proc
+    b1.onClick = open_file_proc
     
   
     b2 := new_button(frm, "Flat Color", 135, 10, 120, 35 )
@@ -192,14 +192,18 @@ MakeWindow :: proc()
 
     open_file_proc :: proc(c : rawptr, e : ^ui.EventArgs) {
         ptf("Open File button clicked: %d", context.user_index)
-        idir : string = "D:\\Work\\Shashikumar\\2023\\Jack Ryan"
+        idir : string = "C:\\Users\\kcvin\\Documents"
 
-        ofd := file_open_dialog(initFolder = idir, filterStr = "PDF Files|*.pdf")
-        // ofd.multiSel = true
-        x := ui.dialog_show(ofd, frm.handle)
-        ptf("Dialog result: %s\n", ofd.selectedPath)
-        dialog_destroy(ofd)
+        // ofd := file_open_dialog(initFolder = idir, filterStr = "PDF Files|*.pdf")
+        // // ofd.multiSel = true
+        // x := ui.dialog_show(ofd, frm.handle)
+        // ptf("Dialog result: %s\n", ofd.selectedPath)
+        // dialog_destroy(ofd)
 
+        fbd := folder_browser_dialog("Select Folder", idir)
+        defer dialog_destroy(fbd)
+        x := ui.dialog_show(fbd, frm.handle)
+        ptf("Dialog result: %s\n", fbd.selectedPath)
         
     }
 
